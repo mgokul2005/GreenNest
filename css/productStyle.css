@@ -1,0 +1,172 @@
+/* =====================================================
+   GreenNest – custom styles (sits on top of Bootstrap 5.3)
+   ===================================================== */
+
+/* ---------- 1. Design tokens (colours, fonts) ---------- */
+:root {
+  --gn-deep:  #1b4332;  /* darkest green: headings, footer */
+  --gn-leaf:  #2d6a4f;  /* main brand green: buttons, links */
+  --gn-fresh: #52b788;  /* lighter green: accents, hover */
+  --gn-mint:  #d8f3dc;  /* soft background tint */
+  --gn-paper: #fbfdfb;  /* near-white page background */
+  --gn-ink:   #1f2d26;  /* body text */
+
+  --gn-font-display: "Fraunces", Georgia, serif;
+  --gn-font-body:    "Figtree", system-ui, -apple-system, sans-serif;
+}
+
+/* ---------- 2. Base ---------- */
+body {
+  font-family: var(--gn-font-body);
+  color: var(--gn-ink);
+  background: var(--gn-paper);
+}
+h1, h2, h3, h4, .navbar-brand {
+  font-family: var(--gn-font-display);
+  color: var(--gn-deep);
+}
+.section-pad { padding: 4.5rem 0; }          /* vertical spacing for every section */
+.bg-mint     { background: var(--gn-mint); }
+.section-title { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 600; }
+.section-sub   { color: #4d5f55; max-width: 52ch; }
+
+/* Visible keyboard focus (accessibility) */
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--gn-fresh);
+  outline-offset: 2px;
+}
+
+/* ---------- 3. Buttons ---------- */
+.btn-gn {
+  background: var(--gn-leaf);
+  border: 2px solid var(--gn-leaf);
+  color: #fff;
+  font-weight: 600;
+  padding: .7rem 1.6rem;
+  border-radius: 999px;
+  transition: background .2s, border-color .2s;
+}
+.btn-gn:hover { background: var(--gn-deep); border-color: var(--gn-deep); color: #fff; }
+.btn-gn-outline {
+  background: transparent;
+  border: 2px solid var(--gn-leaf);
+  color: var(--gn-leaf);
+  font-weight: 600;
+  border-radius: 999px;
+}
+.btn-gn-outline:hover { background: var(--gn-leaf); color: #fff; }
+
+/* ---------- 4. Navbar ---------- */
+.gn-navbar {
+  background: rgba(251, 253, 251, .96);
+  border-bottom: 1px solid var(--gn-mint);
+}
+.navbar-brand { font-weight: 700; font-size: 1.5rem; display: flex; align-items: center; gap: .5rem; }
+.navbar-brand svg { width: 32px; height: 32px; }
+.gn-navbar .nav-link { color: var(--gn-ink); font-weight: 500; }
+.gn-navbar .nav-link:hover,
+.gn-navbar .nav-link.active { color: var(--gn-leaf); }
+.nav-icon { position: relative; color: var(--gn-deep); font-size: 1.3rem; }
+.count-badge {                                /* cart count and wishlist placeholder */
+  position: absolute; top: -6px; right: -10px;
+  background: var(--gn-leaf); color: #fff;
+  font-size: .68rem; font-weight: 700;
+  min-width: 18px; height: 18px; line-height: 18px;
+  border-radius: 999px; text-align: center;
+}
+
+/* ---------- 5. Hero ---------- */
+.hero {
+  min-height: 82vh;
+  display: flex; align-items: center;
+  color: #fff;
+  /* dark green overlay on top of the photo; background-color is the fallback if the image is missing */
+  background:
+    linear-gradient(100deg, rgba(20, 52, 38, .92) 0%, rgba(20, 52, 38, .6) 55%, rgba(20, 52, 38, .2) 100%),
+    url("../assets/hero/hero.jpeg") center / cover no-repeat;
+  background-color: var(--gn-deep);
+}
+.hero h1 {
+  color: #fff;
+  font-size: clamp(2.6rem, 6.5vw, 4.8rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+}
+.hero p { font-size: 1.15rem; max-width: 46ch; color: #e3f4e7; }
+.btn-hero { background: #fff; color: var(--gn-deep); border: 2px solid #fff; font-weight: 700;
+            border-radius: 999px; padding: .85rem 2rem; }
+.btn-hero:hover { background: var(--gn-mint); border-color: var(--gn-mint); color: var(--gn-deep); }
+.hero-points { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; gap: 1.5rem; flex-wrap: wrap; color: #cfe9d5; font-size: .95rem; }
+
+/* ---------- 6. Category tiles ---------- */
+.category-tile {
+  display: block; text-decoration: none; color: var(--gn-deep);
+  background: #fff; border: 1px solid var(--gn-mint); border-radius: 1rem;
+  padding: 1.6rem 1rem; text-align: center;
+  transition: border-color .2s, background .2s;
+}
+.category-tile:hover { border-color: var(--gn-fresh); background: var(--gn-mint); color: var(--gn-deep); }
+.category-tile .cat-icon { font-size: 2.2rem; display: block; margin-bottom: .5rem; }
+.category-tile strong { font-family: var(--gn-font-display); font-size: 1.1rem; }
+.category-tile small { display: block; color: #5b6e63; }
+
+/* ---------- 7. Product cards ---------- */
+.product-card { border: 1px solid var(--gn-mint); border-radius: 1rem; overflow: hidden; background: #fff; height: 100%; }
+.product-card img { aspect-ratio: 1 / 1; object-fit: cover; background: var(--gn-mint); }
+.product-card .card-title { font-size: 1.1rem; font-weight: 600; margin-bottom: .15rem; }
+.product-card .category { font-size: .85rem; color: #5b6e63; }
+.price { font-weight: 700; color: var(--gn-leaf); font-size: 1.15rem; }
+.badge-best { position: absolute; top: .75rem; left: .75rem; background: var(--gn-deep); color: #fff;
+              font-size: .75rem; font-weight: 600; padding: .3rem .65rem; border-radius: 999px; }
+.wish-btn { position: absolute; top: .6rem; right: .6rem; width: 38px; height: 38px;
+            border-radius: 50%; border: 0; background: #fff; color: var(--gn-leaf); }
+.wish-btn:hover { background: var(--gn-mint); }
+
+/* ---------- 8. Why choose us ---------- */
+.why-item .why-icon {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: #fff; color: var(--gn-leaf);
+  display: grid; place-items: center; font-size: 1.5rem; margin-bottom: 1rem;
+}
+.why-item h3 { font-size: 1.15rem; font-weight: 600; }
+.why-item p  { color: #3f5247; margin: 0; }
+
+/* ---------- 9. Testimonials ---------- */
+.testimonial { border-left: 4px solid var(--gn-fresh); padding: .25rem 0 .25rem 1.25rem; height: 100%; }
+.testimonial blockquote { font-family: var(--gn-font-display); font-size: 1.15rem; line-height: 1.5; margin-bottom: 1rem; }
+.testimonial .stars { color: #e0a82e; letter-spacing: 2px; }
+.testimonial cite { font-style: normal; font-weight: 600; color: var(--gn-deep); }
+.testimonial cite small { display: block; font-weight: 400; color: #5b6e63; }
+
+/* ---------- 10. Newsletter ---------- */
+.newsletter { background: var(--gn-leaf); color: #fff; border-radius: 1.5rem; padding: 3rem 1.5rem; }
+.newsletter h2 { color: #fff; }
+.newsletter p  { color: #dff3e4; }
+.newsletter .form-control { border-radius: 999px; padding: .8rem 1.25rem; border: 0; }
+.newsletter .btn { border-radius: 999px; background: var(--gn-deep); color: #fff; font-weight: 600; padding: .8rem 1.75rem; border: 0; }
+.newsletter .btn:hover { background: #0f2a1f; }
+
+/* ---------- 11. Footer ---------- */
+.gn-footer { background: var(--gn-deep); color: #cfe3d6; padding: 3.5rem 0 1.5rem; }
+.gn-footer h3 { color: #fff; font-size: 1.1rem; }
+.gn-footer a { color: #cfe3d6; text-decoration: none; }
+.gn-footer a:hover { color: #fff; text-decoration: underline; }
+.gn-footer ul { list-style: none; padding: 0; margin: 0; }
+.gn-footer li { margin-bottom: .4rem; }
+.footer-bottom { border-top: 1px solid rgba(255, 255, 255, .15); margin-top: 2.5rem; padding-top: 1.25rem; font-size: .9rem; }
+
+/* ---------- 12. One orchestrated hero entrance, respects reduced-motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero .container > * { animation: rise .7s ease both; }
+  .hero .container > *:nth-child(2) { animation-delay: .1s; }
+  .hero .container > *:nth-child(3) { animation-delay: .2s; }
+  .hero .container > *:nth-child(4) { animation-delay: .3s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+}
+
+/* ---------- 13. Inner page header (shop, cart, wishlist, checkout) ---------- */
+.page-header { background: var(--gn-mint); padding: 2.5rem 0; }
+.page-header h1 { font-size: clamp(1.9rem, 4vw, 2.7rem); font-weight: 600; margin-bottom: .25rem; }
+.page-header p { margin: 0; color: #3f5247; }
+.product-card .card-text { min-height: 3.2em; }   /* keeps cards the same height */

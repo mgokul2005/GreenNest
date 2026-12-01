@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Cart – GreenNest</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg sticky-top gn-navbar">
+    <div class="container">
+      <a class="navbar-brand" href="index.html" aria-label="GreenNest home">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="16" fill="#2d6a4f"/>
+          <path d="M16 25c-.6-5-3.6-8.6-8-10 .5 4.8 3.2 8.6 8 10z" fill="#d8f3dc"/>
+          <path d="M16 25c.6-5 3.6-8.6 8-10-.5 4.8-3.2 8.6-8 10z" fill="#95d5b2"/>
+          <path d="M16 25V11" stroke="#d8f3dc" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        GreenNest
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#categories">Categories</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#why-us">Why Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#newsletter">Newsletter</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-4">
+          <a href="wishlist.html" class="nav-icon" aria-label="Wishlist">
+            <i class="bi bi-heart"></i><span class="count-badge" id="wishlist-count">0</span>
+          </a>
+          <a href="card.html" class="nav-icon" aria-label="Cart">
+            <i class="bi bi-bag"></i><span class="count-badge" id="cart-count">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="page-header">
+      <div class="container">
+        <h1>Your cart</h1>
+        <p>Review your plants before checkout.</p>
+      </div>
+    </header>
+
+    <section class="section-pad">
+      <div class="container">
+        <div id="cart-empty" class="text-center py-5 d-none">
+          <div style="font-size:3rem;" aria-hidden="true">🪴</div>
+          <h2 class="h4 mt-2">Your cart is empty</h2>
+          <p class="text-secondary">Looks like you haven't added any plants yet.</p>
+          <a href="products.html" class="btn btn-gn">Browse plants</a>
+        </div>
+
+        <div id="cart-content" class="row g-4 d-none">
+          <div class="col-lg-8" id="cart-items"></div>
+          <div class="col-lg-4">
+            <aside class="cart-summary" aria-label="Order summary">
+              <h2 class="h5 mb-3">Order summary</h2>
+              <dl class="row mb-0">
+                <dt class="col-7">Items</dt>
+                <dd class="col-5" id="summary-count">0</dd>
+                <dt class="col-7">Subtotal</dt>
+                <dd class="col-5" id="summary-subtotal">₹0</dd>
+                <dt class="col-7">Delivery</dt>
+                <dd class="col-5 small text-secondary">At checkout</dd>
+                <dt class="col-7 total-row">Total</dt>
+                <dd class="col-5 total-row" id="summary-total">₹0</dd>
+              </dl>
+              <div class="d-grid gap-2 mt-4">
+                <a href="checkout.html" class="btn btn-gn">Proceed to checkout</a>
+                <a href="products.html" class="btn btn-gn-outline">Continue shopping</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="gn-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h3>GreenNest</h3>
+          <p>An online plant nursery for homes, balconies and gardens.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h3>Shop</h3>
+          <ul>
+            <li><a href="products.html">All plants</a></li>
+            <li><a href="products.html?category=Indoor">Indoor</a></li>
+            <li><a href="products.html?category=Outdoor">Outdoor</a></li>
+            <li><a href="products.html?category=Succulents">Succulents</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h3>Account</h3>
+          <ul>
+            <li><a href="card.html">Cart</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="checkout.html">Checkout</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h3>Contact</h3>
+          <ul>
+            <li><i class="bi bi-geo-alt"></i> 12 Garden Road, Chennai</li>
+            <li><i class="bi bi-envelope"></i> greennest123@gmail.com</li>
+            <li><i class="bi bi-telephone"></i> +91 8438728960</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex justify-content-between flex-wrap gap-2">
+        <span>© <span id="year">2026</span> GreenNest. Demo project, no real orders are processed.</span>
+        <span>Built with HTML, CSS, Bootstrap and JavaScript</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/card.js"></script>
+  <script src="js/wishlist.js"></script>
+</body>
+</html>
